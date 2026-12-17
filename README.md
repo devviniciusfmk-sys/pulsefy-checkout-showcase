@@ -36,23 +36,23 @@ Todas as entregas abaixo estão no histórico privado (86 commits, 30/10 a 07/12
 
 ```mermaid
 flowchart LR
-  subgraph Cliente
-    B[Comprador no celular]
-    P[Produtor no painel]
-    A[Agente de IA via MCP]
+  subgraph Clientes
+    B["Comprador no celular"]
+    P["Produtor no painel"]
+    A["Agente de IA via MCP"]
   end
-  B -->|checkout Vue + Inertia| T[Traefik]
+  B -->|"checkout Vue + Inertia"| T["Traefik"]
   P --> T
-  A -->|API de operador JSON| T
-  T -->|/build /brand /storage| S[(Arquivos estáticos)]
-  T --> L[Laravel 12 - app]
-  L --> M[(MySQL 8)]
-  L --> R[(Redis 7)]
-  R --> Q[Worker de filas]
-  L -->|driver por gateway| G{{Stripe · Mercado Pago · Efí Pix · Asaas · Pagar.me · PayPal · PushinPay · AmploPay}}
-  G -->|webhooks| L
-  Q -->|Conversions API| F[Meta]
-  Q -->|e-mail / webhooks de venda| E[Resend · integrações]
+  A -->|"API de operador JSON"| T
+  T -->|"/build /brand /storage"| S[("Arquivos estáticos")]
+  T --> L["Laravel 12 (app)"]
+  L --> M[("MySQL 8")]
+  L --> R[("Redis 7")]
+  R --> Q["Worker de filas"]
+  L -->|"driver por gateway"| G["Stripe, Mercado Pago, Efí Pix, Asaas, Pagar.me, PayPal, PushinPay, AmploPay"]
+  G -->|"webhooks"| L
+  Q -->|"Conversions API"| F["Meta"]
+  Q -->|"e-mail e webhooks de venda"| E["Resend e integrações"]
 ```
 
 - Cada gateway implementa um contrato comum (`GatewayDriver`) e é registrado num `GatewayRegistry`, então um gateway novo não mexe no fluxo de checkout.
